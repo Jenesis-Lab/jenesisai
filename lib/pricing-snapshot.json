@@ -24,8 +24,7 @@
       "agent_messages_per_month": 18,
       "quick_questions_per_month": 200,
       "five_hour_credits": 1500000,
-      "message_credits": 1500000,
-      "document_message_credits": 3000000,
+      "message_credits": 7500000,
       "responses_at_once": 4
     },
     {
@@ -52,8 +51,7 @@
       "agent_messages_per_month": 138,
       "quick_questions_per_month": 1500,
       "five_hour_credits": 18000000,
-      "message_credits": 6000000,
-      "document_message_credits": 18000000,
+      "message_credits": 37500000,
       "responses_at_once": 3
     },
     {
@@ -80,8 +78,7 @@
       "agent_messages_per_month": 694,
       "quick_questions_per_month": 7500,
       "five_hour_credits": 37500000,
-      "message_credits": 15000000,
-      "document_message_credits": 30000000,
+      "message_credits": 75000000,
       "responses_at_once": 5
     }
   ],

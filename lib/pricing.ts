@@ -36,10 +36,12 @@ export interface PricingPlan {
   quick_questions_per_month: number
   /** Credits the plan may use in any five hours (0 from an API older than 2026-11-18). */
   five_hour_credits: number
-  /** Credits one message may use. */
+  /**
+   * Where the runaway guard stops one response (since 2026-12-03). It is not
+   * a price: a response that has started otherwise always finishes, and the
+   * next message is the one that waits.
+   */
   message_credits: number
-  /** Credits one message that writes a document (a deck, a PDF) may use; 0 from an older API. */
-  document_message_credits: number
   /** Responses that may run at once. */
   responses_at_once: number
 }
@@ -126,8 +128,6 @@ function normalizePlan(
         : Math.floor(plan.monthly_credits / perQuick),
     five_hour_credits: typeof plan.five_hour_credits === "number" ? plan.five_hour_credits : 0,
     message_credits: typeof plan.message_credits === "number" ? plan.message_credits : 0,
-    document_message_credits:
-      typeof plan.document_message_credits === "number" ? plan.document_message_credits : 0,
     responses_at_once: typeof plan.responses_at_once === "number" ? plan.responses_at_once : 0,
   }
 }
@@ -239,7 +239,9 @@ export function buildPricingFaq(plans: PricingPlan[]): PricingFaqEntry[] {
     {
       // Generated from the limits the server enforces (``usage_limits``):
       // until 2026-11-18 this answer said there were none, and that stopped
-      // being true the day every plan got a five-hour allowance.
+      // being true the day every plan got a five-hour allowance. Since
+      // 2026-12-03 every limit is checked when a message starts: a reply
+      // that has started finishes, and only a runaway task is stopped.
       q: "Are there usage limits besides the monthly credits?",
       a: (() => {
         const paced = [free, pro, ultra].filter(
@@ -249,26 +251,29 @@ export function buildPricingFaq(plans: PricingPlan[]): PricingFaqEntry[] {
           return "Every plan's usage is paced so one account can't use up the service for everyone else."
         }
         const windows = paced
-          .map(
-            (plan) =>
-              `${plan.name}: up to ${plan.five_hour_credits.toLocaleString("en-US")} credits in any five hours and ` +
-              `${plan.message_credits.toLocaleString("en-US")} on one message` +
-              (plan.document_message_credits > plan.message_credits
-                ? ` (${plan.document_message_credits.toLocaleString("en-US")} on one that writes a document)`
-                : "")
-          )
+          .map((plan) => `${plan.name}: up to ${plan.five_hour_credits.toLocaleString("en-US")} credits in any five hours`)
           .join("; ")
+        const guarded = paced.filter((plan) => plan.message_credits > 0)
+        const runaway = guarded.length
+          ? " The one exception is a runaway task — one reply using more than " +
+            guarded
+              .map((plan) => `${plan.message_credits.toLocaleString("en-US")} credits on ${plan.name}`)
+              .join(", ") +
+            " — which stops there and keeps the work done so far."
+          : ""
         return (
-          "Yes. Like most AI products, every plan is paced in rolling five-hour windows so one account can't use up the service for everyone else, " +
-          "and one message can use only so much before the assistant stops and shows the work it has done. " +
+          "Yes. Like most AI products, every plan is paced in rolling five-hour windows so one account can't use up the service for everyone else. " +
           `${windows}. A month never uses more than the plan's monthly credits. ` +
-          "When a limit is reached, the message says exactly when it frees up."
+          "Limits are checked when a message starts, never halfway: a reply that has started always finishes, even past your credits, " +
+          "and everything it made is kept. The next message is the one that waits, and it says exactly when it frees up." +
+          runaway
         )
       })(),
     },
     {
       q: "What happens if I run out of credits?",
       a:
+        "Whatever the assistant is working on finishes, and everything it made is kept; the next message waits. " +
         "Your credits refill every 30 days, and the message you see says exactly when" +
         (pro ? `. Upgrading to ${pro.name} raises the monthly grant to ${pro.monthly_credits.toLocaleString("en-US")} credits.` : "."),
     },
