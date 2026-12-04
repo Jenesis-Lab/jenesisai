@@ -19,7 +19,7 @@ export default function TermsPage() {
       <main className="pt-32 pb-24">
         <div className="container mx-auto px-6 max-w-3xl">
           <h1 className="text-4xl font-bold tracking-tight mb-3">Terms of Service</h1>
-          <p className="text-muted-foreground text-sm mb-12">Last updated: November 9, 2026</p>
+          <p className="text-muted-foreground text-sm mb-12">Last updated: December 4, 2026</p>
 
           <div className="space-y-10 text-sm leading-relaxed text-muted-foreground [&_h2]:text-foreground [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:mb-3 [&_strong]:text-foreground">
             <section>
@@ -44,7 +44,8 @@ export default function TermsPage() {
               <h2>3. Accounts</h2>
               <p>
                 You must provide accurate information when creating an account and keep your credentials secure. You are
-                responsible for activity under your account. You must be at least 13 years old to use the Service.
+                responsible for activity under your account. You must be at least 13 years old to use the Service. If
+                you are 13 to 17, you need a parent&apos;s or guardian&apos;s permission to use the Service.
               </p>
             </section>
 
