@@ -12,7 +12,8 @@ export const metadata: Metadata = {
 }
 
 // The policy JenesisLab's founder approved on 2026-12-03 (JEN-35), checked
-// against the code and production settings that day. The app's own copy
+// against the code and production settings that day; section 6 (Connected
+// apps) approved 2026-12-04 (JEN-42). The app's own copy
 // (jenesisai-ui src/pages/Privacy.tsx) and the AI services the iOS/Android
 // apps list before asking permission (jenesisai-ui src/lib/privacy/aiConsent.ts)
 // say the same thing: change all three together.
@@ -47,6 +48,7 @@ const OTHER_PROVIDERS: Array<[string, string]> = [
   ["Stripe", "processes payments made on our website."],
   ["Apple", "processes payments if you buy a plan through the App Store."],
   ["Google Analytics", "measures visits to our marketing website (not the app)."],
+  ["Notion and Google (Drive, Calendar)", "only if you connect them, to read what you ask for (see section 6)."],
 ]
 
 const Contact = () => (
@@ -152,7 +154,7 @@ export default function PrivacyPage() {
                 </li>
                 <li>To process payments and measure credit use for your plan.</li>
                 <li>To keep the Service reliable, fix bugs, and understand which features people use so we can improve them.</li>
-                <li>To send product news by email, only if you asked for it (see section 8).</li>
+                <li>To send product news by email, only if you asked for it (see section 9).</li>
               </ul>
               <p className="mb-3">
                 We do not sell your personal information, share it for targeted advertising, show ads, or track you across
@@ -205,7 +207,59 @@ export default function PrivacyPage() {
             </section>
 
             <section>
-              <h2>6. Publishing and sharing</h2>
+              <h2>6. Connected apps</h2>
+              <p className="mb-3">
+                You can connect your own Notion, Google Drive and Google Calendar accounts to JenesisLab. Connecting is
+                optional and is only for people 18 and over. You sign in on the app&apos;s own page and choose what to allow
+                there; we never see your password for that app.
+              </p>
+              <ul className="list-disc space-y-2 pl-5 mb-3">
+                <li>
+                  <strong>Google Drive:</strong> we can open only the files you pick in Google&apos;s file picker. We
+                  cannot see the rest of your Drive.
+                </li>
+                <li>
+                  <strong>Google Calendar:</strong> we can read your events. We cannot add, change or delete them.
+                </li>
+                <li>
+                  <strong>Notion:</strong> we can read the pages you allow on Notion&apos;s sign-in page. We change
+                  something in Notion only after you approve that change in the chat, each time.
+                </li>
+                <li>
+                  <strong>YouTube:</strong> lessons from public YouTube videos need no sign-in (see section 5).
+                </li>
+              </ul>
+              <p className="mb-3">
+                <strong>What we read and when:</strong> we read from a connected app only to do what you ask, for example
+                when you choose &quot;Make a lesson from this&quot; or ask a question that needs your notes or calendar.
+                Content you use this way (a file, a page, an event) is handled like a file you upload: it is sent to the AI
+                services in section 4 to answer you, and kept with that lesson or conversation like an upload.
+              </p>
+              <p className="mb-3">
+                <strong>Access tokens:</strong> the access a connected app gives us is stored encrypted on our servers and
+                is never sent to AI services. While Google&apos;s file picker is open, your browser holds a short-lived
+                Google token that lasts an hour at most and only lets the picker show your files.
+              </p>
+              <p className="mb-3">
+                <strong>Disconnecting:</strong> you can disconnect an app at any time in Connected Apps. We then delete the
+                stored access and ask the app to revoke it. You can also remove JenesisLab&apos;s access in that app&apos;s
+                own settings. Deleting your account deletes all your connections. Content you already used is kept like
+                your uploads (see section 8).
+              </p>
+              <p className="mb-3">
+                <strong>Google user data:</strong> JenesisLab&apos;s use and transfer of information received from Google
+                APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements. We use
+                Google user data only to provide the features you ask for. We do not sell it, use it for advertising, or
+                use it to develop or train AI models.
+              </p>
+              <p>
+                <strong>Your age:</strong> before your first connection we ask whether you are 18 or over, and keep your
+                answer with your account.
+              </p>
+            </section>
+
+            <section>
+              <h2>7. Publishing and sharing</h2>
               <p>
                 When you publish a board, document, lesson or conversation, anyone with its link can view it until you
                 unpublish it. Nothing is published unless you choose to.
@@ -213,7 +267,7 @@ export default function PrivacyPage() {
             </section>
 
             <section>
-              <h2>7. How long we keep data</h2>
+              <h2>8. How long we keep data</h2>
               <ul className="list-disc space-y-2 pl-5 mb-3">
                 <li>
                   <strong>Your account and content:</strong> while your account is open. You can delete individual
@@ -238,6 +292,9 @@ export default function PrivacyPage() {
                 <li>
                   <strong>Payment records:</strong> 7 years, for tax and accounting.
                 </li>
+                <li>
+                  <strong>Connected-app access:</strong> until you disconnect the app or delete your account.
+                </li>
               </ul>
               <p className="mb-3">
                 <strong>Deleting your account.</strong> In the app, open the menu, select your name, then Account → Delete
@@ -254,7 +311,7 @@ export default function PrivacyPage() {
             </section>
 
             <section>
-              <h2>8. Emails</h2>
+              <h2>9. Emails</h2>
               <p>
                 We send account emails (verification, password resets, billing) whenever needed. We send occasional product
                 news only if you choose to receive it. You can change your mind at any time in your email preferences, and
@@ -264,7 +321,7 @@ export default function PrivacyPage() {
             </section>
 
             <section>
-              <h2>9. Cookies and similar technology</h2>
+              <h2>10. Cookies and similar technology</h2>
               <ul className="list-disc space-y-2 pl-5">
                 <li>
                   <strong>The app</strong> uses a secure sign-in cookie to keep you signed in, and stores your settings
@@ -280,7 +337,7 @@ export default function PrivacyPage() {
             </section>
 
             <section>
-              <h2>10. Your choices and rights</h2>
+              <h2>11. Your choices and rights</h2>
               <p className="mb-3">
                 You can see and change your account details in Account settings, withdraw permission to share data with AI
                 services, turn off product emails, and turn off microphone, camera, screen, location or notification access
@@ -295,7 +352,7 @@ export default function PrivacyPage() {
             </section>
 
             <section>
-              <h2>11. Where data is processed</h2>
+              <h2>12. Where data is processed</h2>
               <p>
                 We are based in the United States, and our servers are in the United States (AWS, us-east-1). If you use
                 JenesisLab from another country, your information is transferred to and processed in the United States and
@@ -304,7 +361,7 @@ export default function PrivacyPage() {
             </section>
 
             <section>
-              <h2>12. Security</h2>
+              <h2>13. Security</h2>
               <p>
                 Data travels encrypted (HTTPS/TLS). Passwords are stored only as one-way hashes, and records of what the AI
                 did are encrypted before they are stored. Access to production systems is limited. No system is perfectly
@@ -313,17 +370,18 @@ export default function PrivacyPage() {
             </section>
 
             <section>
-              <h2>13. Children</h2>
+              <h2>14. Children</h2>
               <p>
                 You must be at least 13 to use JenesisLab, or older if the law where you live requires it (for example, up
                 to 16 in some EU countries). If you are 13 to 17, you need a parent&apos;s or guardian&apos;s permission to
                 use JenesisLab. We do not knowingly collect information from children under 13. If you believe a child
-                under 13 has an account, email <Contact /> and we will delete it.
+                under 13 has an account, email <Contact /> and we will delete it. Connecting other apps (section 6) is
+                only for people 18 and over.
               </p>
             </section>
 
             <section>
-              <h2>14. Changes</h2>
+              <h2>15. Changes</h2>
               <p>
                 We will post any change to this policy on this page and update the date at the top. If a change is
                 significant, we will also tell you in the app or by email before it takes effect.
@@ -331,7 +389,7 @@ export default function PrivacyPage() {
             </section>
 
             <section>
-              <h2>15. Contact</h2>
+              <h2>16. Contact</h2>
               <p>
                 Questions or requests? Email <Contact />, or write to JenesisLab Inc, 3028 1st Avenue, Unit 601, Seattle,
                 WA 98121, USA.
