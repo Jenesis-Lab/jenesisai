@@ -13,8 +13,7 @@
 #   - The optional input sets up a custom domain
 #
 # Required GitHub Secrets:
-#   - AWS: none stored; the job assumes the IAM role jenesislab-github-deploy
-#     through GitHub's OIDC token (JEN-29)
+#   - AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY
 #   - NEXT_PUBLIC_GA_MEASUREMENT_ID (GA4 Measurement ID, e.g. G-XXXXXXXXXX)
 # ==============================================================================
 
@@ -32,11 +31,6 @@ env:
   AWS_REGION: us-east-1
   APP_NAME: jenesis-ai-landing
   NEXT_PUBLIC_FRONTEND_PLATFORM_URL: https://app.jenesisai.org
-
-# Each job trades GitHub's OIDC token for an IAM role (JEN-29): no AWS keys are stored.
-permissions:
-  contents: read
-  id-token: write
 
 jobs:
   deploy:
@@ -77,7 +71,8 @@ jobs:
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: arn:aws:iam::887232293979:role/jenesislab-github-deploy
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: ${{ env.AWS_REGION }}
 
       - name: Deploy to Amplify
