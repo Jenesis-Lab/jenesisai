@@ -6,13 +6,13 @@ import { CONTACT_EMAIL } from "@/lib/config"
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "What JenesisLab collects, the AI services it shares data with and why, how long data is kept, and how to delete it.",
+    "What Moonjaya collects, the AI services it shares data with and why, how long data is kept, and how to delete it.",
   alternates: {
     canonical: "/privacy",
   },
 }
 
-// The policy JenesisLab's founder approved on 2026-12-03 (JEN-35), checked
+// The policy Moonjaya's founder approved on 2026-12-03 (JEN-35), checked
 // against the code and production settings that day; section 6 (Connected
 // apps) approved 2026-12-04 (JEN-42). The app's own copy
 // (jenesisai-ui src/pages/Privacy.tsx) and the AI services the iOS/Android
@@ -33,7 +33,7 @@ const AI_SERVICES: Array<[string, string]> = [
 const OTHER_PROVIDERS: Array<[string, string]> = [
   [
     "Amazon Web Services (United States)",
-    "hosting, database, file storage, video rendering, and the cloud browser JenesisLab uses when it opens web pages for you.",
+    "hosting, database, file storage, video rendering, and the cloud browser Moonjaya uses when it opens web pages for you.",
   ],
   [
     "Qdrant (hosted on AWS in the United States)",
@@ -42,7 +42,7 @@ const OTHER_PROVIDERS: Array<[string, string]> = [
   ["Brave Search, Google Search and Jina AI", "web searches and reading web pages for you."],
   ["YouTube (Google)", "finding videos you ask for."],
   ["Google Maps and Apple Weather", "places, routes and weather you ask about."],
-  ["E2B", "runs code you ask JenesisLab to build or run."],
+  ["E2B", "runs code you ask Moonjaya to build or run."],
   ["Sketchfab and Poly Pizza", "searching for 3D models."],
   ["Google (Gmail)", "sends account emails."],
   ["Stripe", "processes payments made on our website."],
@@ -70,18 +70,17 @@ export default function PrivacyPage() {
 
       <main className="pt-32 pb-24">
         <div className="container mx-auto px-6 max-w-3xl">
-          <h1 className="text-4xl font-bold tracking-tight mb-3">JenesisLab Privacy Policy</h1>
+          <h1 className="text-4xl font-bold tracking-tight mb-3">Moonjaya Privacy Policy</h1>
           <p className="text-muted-foreground text-sm mb-12">Last updated: December 4, 2026</p>
 
           <div className="space-y-10 text-sm leading-relaxed text-muted-foreground [&_h2]:text-foreground [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:mb-3 [&_strong]:text-foreground">
             <section>
               <h2>1. Who we are</h2>
               <p className="mb-3">
-                JenesisLab (formerly JenesisAI) is run by JenesisLab Inc, a Delaware corporation (&quot;JenesisLab&quot;,
+                Moonjaya (formerly JenesisLab) is run by JenesisLab Inc, a Delaware corporation (&quot;Moonjaya&quot;,
                 &quot;we&quot;, &quot;us&quot;). We provide an AI-powered visual workspace at{" "}
-                <Site href="https://jenesislab.com">jenesislab.com</Site>,{" "}
-                <Site href="https://www.jenesisai.org">jenesisai.org</Site> and{" "}
-                <Site href="https://app.jenesisai.org">app.jenesisai.org</Site>, and in the JenesisLab desktop, iOS and
+                <Site href="https://moonjaya.com">moonjaya.com</Site> and{" "}
+                <Site href="https://app.moonjaya.com">app.moonjaya.com</Site>, and in the Moonjaya desktop, iOS and
                 Android apps (together, the &quot;Service&quot;).
               </p>
               <p>
@@ -99,17 +98,17 @@ export default function PrivacyPage() {
                   one-way hashes.
                 </li>
                 <li>
-                  <strong>Your content:</strong> your messages, the files, photos and documents you add, and what JenesisLab
-                  makes for you: boards, documents, lessons, 3D films and quizzes. We also keep the memories JenesisLab saves
+                  <strong>Your content:</strong> your messages, the files, photos and documents you add, and what Moonjaya
+                  makes for you: boards, documents, lessons, 3D films and quizzes. We also keep the memories Moonjaya saves
                   from your conversations, so your work is there on every device.
                 </li>
                 <li>
-                  <strong>Records of what the AI did:</strong> when JenesisLab uses a tool for you (a web search, reading a
+                  <strong>Records of what the AI did:</strong> when Moonjaya uses a tool for you (a web search, reading a
                   page, running code), we keep an encrypted record of that step so you can see how an answer was produced and
                   so we can fix problems.
                 </li>
                 <li>
-                  <strong>Voice:</strong> while you talk to the Jenesis companion or tutor, your audio is turned into text,
+                  <strong>Voice:</strong> while you talk to the Moonjaya companion or tutor, your audio is turned into text,
                   and the text becomes part of your conversation. A voice sample you record to create a custom voice is
                   stored with your account.
                 </li>
@@ -172,8 +171,8 @@ export default function PrivacyPage() {
             <section>
               <h2>4. AI services that receive your data</h2>
               <p className="mb-3">
-                JenesisLab does not run its own large AI models. To answer you, it sends what you share (your messages and
-                files, your voice while you talk to the companion, a picture of the JenesisLab screen when you ask the
+                Moonjaya does not run its own large AI models. To answer you, it sends what you share (your messages and
+                files, your voice while you talk to the companion, a picture of the Moonjaya screen when you ask the
                 companion something, and your photo or voice sample if you create an avatar or custom voice) to these
                 services:
               </p>
@@ -189,7 +188,7 @@ export default function PrivacyPage() {
                 for a limited time under their own policies, for example to prevent abuse.
               </p>
               <p>
-                In the iOS and Android apps, JenesisLab asks your permission before anything is sent to these services. You
+                In the iOS and Android apps, Moonjaya asks your permission before anything is sent to these services. You
                 can withdraw it at any time in Account settings (AI data sharing).
               </p>
             </section>
@@ -209,7 +208,7 @@ export default function PrivacyPage() {
             <section>
               <h2>6. Connected apps</h2>
               <p className="mb-3">
-                You can connect your own Notion, Google Drive and Google Calendar accounts to JenesisLab. Connecting is
+                You can connect your own Notion, Google Drive and Google Calendar accounts to Moonjaya. Connecting is
                 optional and is only for people 18 and over. You sign in on the app&apos;s own page and choose what to allow
                 there; we never see your password for that app.
               </p>
@@ -242,12 +241,12 @@ export default function PrivacyPage() {
               </p>
               <p className="mb-3">
                 <strong>Disconnecting:</strong> you can disconnect an app at any time in Connected Apps. We then delete the
-                stored access and ask the app to revoke it. You can also remove JenesisLab&apos;s access in that app&apos;s
+                stored access and ask the app to revoke it. You can also remove Moonjaya&apos;s access in that app&apos;s
                 own settings. Deleting your account deletes all your connections. Content you already used is kept like
                 your uploads (see section 8).
               </p>
               <p className="mb-3">
-                <strong>Google user data:</strong> JenesisLab&apos;s use and transfer of information received from Google
+                <strong>Google user data:</strong> Moonjaya&apos;s use and transfer of information received from Google
                 APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements. We use
                 Google user data only to provide the features you ask for. We do not sell it, use it for advertising, or
                 use it to develop or train AI models.
@@ -355,7 +354,7 @@ export default function PrivacyPage() {
               <h2>12. Where data is processed</h2>
               <p>
                 We are based in the United States, and our servers are in the United States (AWS, us-east-1). If you use
-                JenesisLab from another country, your information is transferred to and processed in the United States and
+                Moonjaya from another country, your information is transferred to and processed in the United States and
                 in the countries where our service providers operate.
               </p>
             </section>
@@ -372,9 +371,9 @@ export default function PrivacyPage() {
             <section>
               <h2>14. Children</h2>
               <p>
-                You must be at least 13 to use JenesisLab, or older if the law where you live requires it (for example, up
+                You must be at least 13 to use Moonjaya, or older if the law where you live requires it (for example, up
                 to 16 in some EU countries). If you are 13 to 17, you need a parent&apos;s or guardian&apos;s permission to
-                use JenesisLab. We do not knowingly collect information from children under 13. If you believe a child
+                use Moonjaya. We do not knowingly collect information from children under 13. If you believe a child
                 under 13 has an account, email <Contact /> and we will delete it. Connecting other apps (section 6) is
                 only for people 18 and over.
               </p>

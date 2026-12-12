@@ -49,7 +49,7 @@ export function UseCasesShowcase() {
             Use Cases
           </div>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight mb-4">
-            What people build with JenesisLab
+            What people build with Moonjaya
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
             Researchers, creators, students, and teams use the workspace to go from question to finished, shareable work.

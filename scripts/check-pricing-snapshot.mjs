@@ -26,7 +26,7 @@ const SNAPSHOT_PATH = resolve(HERE, "../lib/pricing-snapshot.json")
 const API =
   process.env.PLATFORM_API_URL ||
   process.env.NEXT_PUBLIC_PLATFORM_API_URL ||
-  "https://api.jenesisai.org"
+  "https://api.moonjaya.com"
 
 const ENDPOINT = `${API.replace(/\/$/, "")}/billing/plans`
 const write = process.argv.includes("--write")

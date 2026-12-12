@@ -24,14 +24,14 @@ on:
   workflow_dispatch:
     inputs:
       domain_name:
-        description: 'Custom Domain Name (e.g., jenesisai.org)'
+        description: 'Custom Domain Name (e.g., moonjaya.com)'
         required: false
         type: string
 
 env:
   AWS_REGION: us-east-1
   APP_NAME: jenesis-ai-landing
-  NEXT_PUBLIC_FRONTEND_PLATFORM_URL: https://app.jenesisai.org
+  NEXT_PUBLIC_FRONTEND_PLATFORM_URL: https://app.moonjaya.com
 
 # Each job trades GitHub's OIDC token for an IAM role (JEN-29): no AWS keys are stored.
 permissions:

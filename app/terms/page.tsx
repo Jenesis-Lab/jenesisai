@@ -6,7 +6,7 @@ import { CONTACT_EMAIL } from "@/lib/config"
 export const metadata: Metadata = {
   title: "Terms of Service",
   description:
-    "The terms that govern your use of JenesisLab — accounts, subscriptions and credits, acceptable use, content ownership, and AI output disclaimers.",
+    "The terms that govern your use of Moonjaya — accounts, subscriptions and credits, acceptable use, content ownership, and AI output disclaimers.",
   alternates: {
     canonical: "/terms",
   },
@@ -26,7 +26,7 @@ export default function TermsPage() {
             <section>
               <h2>1. Agreement</h2>
               <p>
-                These Terms of Service (&quot;Terms&quot;) govern your use of the JenesisLab websites and applications (the
+                These Terms of Service (&quot;Terms&quot;) govern your use of the Moonjaya websites and applications (the
                 &quot;Service&quot;). By creating an account or using the Service, you agree to these Terms. If you use the
                 Service on behalf of an organization, you represent that you have authority to bind that organization.
               </p>
@@ -35,7 +35,7 @@ export default function TermsPage() {
             <section>
               <h2>2. The Service</h2>
               <p>
-                JenesisLab is an AI-powered visual workspace: agentic research, canvas boards, document and media tools,
+                Moonjaya is an AI-powered visual workspace: agentic research, canvas boards, document and media tools,
                 browser and code agents, and publishing features. We may add, change, or remove features as the product
                 evolves.
               </p>
@@ -115,7 +115,7 @@ export default function TermsPage() {
             <section>
               <h2>8. Intellectual property</h2>
               <p>
-                The Service, including its software, design, and branding, is owned by JenesisLab and its licensors. These
+                The Service, including its software, design, and branding, is owned by Moonjaya and its licensors. These
                 Terms do not grant you any rights to our trademarks or branding.
               </p>
             </section>
@@ -127,7 +127,7 @@ export default function TermsPage() {
                 warrant that the Service will be uninterrupted, error-free, or that outputs will be accurate.
               </p>
               <p>
-                To the maximum extent permitted by law, JenesisLab will not be liable for indirect, incidental, special,
+                To the maximum extent permitted by law, Moonjaya will not be liable for indirect, incidental, special,
                 consequential, or punitive damages, or for lost profits or data. Our total liability for any claim relating
                 to the Service is limited to the amount you paid us in the twelve months before the claim arose.
               </p>

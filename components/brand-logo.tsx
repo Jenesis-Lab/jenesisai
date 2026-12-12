@@ -22,7 +22,7 @@ export function BrandLogo({
         aria-hidden
         unoptimized
       />
-      {showWordmark && <span className="jenesis-wordmark text-lg text-foreground">JenesisLab</span>}
+      {showWordmark && <span className="jenesis-wordmark text-lg text-foreground">Moonjaya</span>}
     </span>
   )
 }

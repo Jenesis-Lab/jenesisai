@@ -23,7 +23,7 @@ export default function Navbar() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-xl border-b border-border">
       <div className="container mx-auto py-4 px-6 flex justify-between items-center">
-        <Link href="/" aria-label="JenesisLab home">
+        <Link href="/" aria-label="Moonjaya home">
           <BrandLogo />
         </Link>
 

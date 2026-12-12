@@ -6,7 +6,7 @@ import { CONTACT_EMAIL } from "@/lib/config"
 export const metadata: Metadata = {
   title: "JenesisLab-Agent",
   description:
-    "How JenesisLab's browsing agent identifies itself to websites, what it does, and how site owners can verify, allow or block it.",
+    "How Moonjaya's browsing agent identifies itself to websites, what it does, and how site owners can verify, allow or block it.",
   alternates: {
     canonical: "/agent",
   },
@@ -15,9 +15,9 @@ export const metadata: Metadata = {
 // The agent's own description, linked from its User-Agent token
 // (browser-ai agent-identity.js) and from its Cloudflare Verified submission
 // (JEN-66). Keep it in step with those two.
-const AGENT_URL = "https://api.jenesislab.com"
+const AGENT_URL = "https://api.moonjaya.com"
 const DIRECTORY_URL = `${AGENT_URL}/.well-known/http-message-signatures-directory`
-const TOKEN = "JenesisLab-Agent/1.0 (+https://jenesislab.com/agent)"
+const TOKEN = "JenesisLab-Agent/1.0 (+https://moonjaya.com/agent)"
 
 const Code = ({ children }: { children: string }) => (
   <code className="rounded bg-muted px-1.5 py-0.5 text-sm">{children}</code>
@@ -28,7 +28,7 @@ const sections: Array<{ title: string; body: React.ReactNode }> = [
     title: "What it is",
     body: (
       <p>
-        JenesisLab-Agent is the browser JenesisLab uses when a signed-in person asks it to do something on a website,
+        JenesisLab-Agent is the browser Moonjaya uses when a signed-in person asks it to do something on a website,
         like checking showtimes or filling in a form. It visits only the pages that person&apos;s task needs, one task
         at a time. It is not a crawler, and nothing it reads is used to train AI models.
       </p>
@@ -71,7 +71,7 @@ const sections: Array<{ title: string; body: React.ReactNode }> = [
       <p>
         You decide whether it may use your site. Allow or block it by the <Code>JenesisLab-Agent</Code> token, or by
         its verified signature in your bot management tool (Cloudflare, Akamai, HUMAN and others check Web Bot Auth
-        signatures). If you block it, JenesisLab tells the person it could not open your site.
+        signatures). If you block it, Moonjaya tells the person it could not open your site.
       </p>
     ),
   },
@@ -86,7 +86,7 @@ export default function AgentPage() {
         <div className="container mx-auto px-6 max-w-3xl">
           <h1 className="text-4xl font-bold tracking-tight mb-3">JenesisLab-Agent</h1>
           <p className="text-muted-foreground mb-12 leading-relaxed">
-            The browsing agent that works on websites for JenesisLab&apos;s users, and how to recognize it.
+            The browsing agent that works on websites for Moonjaya&apos;s users, and how to recognize it.
           </p>
 
           <div className="space-y-10 mb-16">

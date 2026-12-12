@@ -7,7 +7,7 @@ import { ShieldCheck, Lock, CreditCard, Server, KeyRound, Mail } from "lucide-re
 export const metadata: Metadata = {
   title: "Security",
   description:
-    "How JenesisLab protects your data — encryption in transit and at rest, AWS infrastructure, Stripe payment processing, and responsible disclosure.",
+    "How Moonjaya protects your data — encryption in transit and at rest, AWS infrastructure, Stripe payment processing, and responsible disclosure.",
   alternates: {
     canonical: "/security",
   },
@@ -17,7 +17,7 @@ const practices = [
   {
     icon: Lock,
     title: "Encryption",
-    body: "All traffic to and from JenesisLab is encrypted in transit with TLS (HTTPS). Data is encrypted at rest using industry-standard encryption provided by our cloud infrastructure.",
+    body: "All traffic to and from Moonjaya is encrypted in transit with TLS (HTTPS). Data is encrypted at rest using industry-standard encryption provided by our cloud infrastructure.",
   },
   {
     icon: Server,
@@ -48,7 +48,7 @@ export default function SecurityPage() {
 
       <main className="pt-32 pb-24">
         <div className="container mx-auto px-6 max-w-3xl">
-          <h1 className="text-4xl font-bold tracking-tight mb-3">Security at JenesisLab</h1>
+          <h1 className="text-4xl font-bold tracking-tight mb-3">Security at Moonjaya</h1>
           <p className="text-muted-foreground mb-12 leading-relaxed">
             Your research, boards, and documents are your work product. Protecting them is core to how we build.
           </p>
@@ -75,7 +75,7 @@ export default function SecurityPage() {
               <div>
                 <h2 className="text-lg font-semibold mb-2">Found a vulnerability?</h2>
                 <p className="text-muted-foreground text-sm leading-relaxed mb-3">
-                  We appreciate responsible disclosure. If you believe you&apos;ve found a security issue in JenesisLab,
+                  We appreciate responsible disclosure. If you believe you&apos;ve found a security issue in Moonjaya,
                   please email us with enough detail to reproduce it. We&apos;ll acknowledge your report promptly and keep
                   you updated as we investigate.
                 </p>

@@ -56,7 +56,7 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-border pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-muted-foreground text-xs">© 2026 JenesisLab. All rights reserved.</p>
+          <p className="text-muted-foreground text-xs">© 2026 Moonjaya. All rights reserved.</p>
           <div className="flex gap-4">
             <Link
               href="https://x.com/jenesisai"

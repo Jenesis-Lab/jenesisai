@@ -11,12 +11,12 @@ const inter = Inter({ subsets: ["latin"] })
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "JenesisLab — The Visual Workspace Where Humans Interact with AI",
-    template: "%s | JenesisLab",
+    default: "Moonjaya — The Visual Workspace Where Humans Interact with AI",
+    template: "%s | Moonjaya",
   },
   description:
-    "Most AI tools give you answers. JenesisLab gives you a workspace. One-prompt boards, universal multi-media, shared workflows—explore at jenesisai.org. Start free.",
-  applicationName: "JenesisLab",
+    "Most AI tools give you answers. Moonjaya gives you a workspace. One-prompt boards, universal multi-media, shared workflows—explore at moonjaya.com. Start free.",
+  applicationName: "Moonjaya",
   keywords: [
     "AI workspace",
     "visual canvas",
@@ -41,28 +41,28 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "JenesisLab — The Visual Workspace Where Humans Interact with AI",
+    title: "Moonjaya — The Visual Workspace Where Humans Interact with AI",
     description:
       "The workspace of the future isn't a document—it's a visual, explorable knowledge board. Learn, build, and share as naturally as you think.",
     type: "website",
     url: SITE_URL,
-    siteName: "JenesisLab",
+    siteName: "Moonjaya",
     locale: "en_US",
     images: [
       {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "The JenesisLab visual workspace — agentic research, canvas boards, and live previews",
+        alt: "The Moonjaya visual workspace — agentic research, canvas boards, and live previews",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
     site: "@jenesisai",
-    title: "JenesisLab — The Visual Workspace Where Humans Interact with AI",
+    title: "Moonjaya — The Visual Workspace Where Humans Interact with AI",
     description:
-      "The workspace of the future isn't a document—it's a visual, explorable knowledge board. Explore at jenesisai.org.",
+      "The workspace of the future isn't a document—it's a visual, explorable knowledge board. Explore at moonjaya.com.",
     images: ["/og-image.jpg"],
   },
 }
@@ -73,7 +73,7 @@ const structuredData = {
     {
       "@type": "Organization",
       "@id": `${SITE_URL}/#organization`,
-      name: "JenesisLab",
+      name: "Moonjaya",
       url: SITE_URL,
       logo: `${SITE_URL}/logo.svg`,
       email: CONTACT_EMAIL,
@@ -87,12 +87,12 @@ const structuredData = {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
       url: SITE_URL,
-      name: "JenesisLab",
+      name: "Moonjaya",
       publisher: { "@id": `${SITE_URL}/#organization` },
     },
     {
       "@type": "SoftwareApplication",
-      name: "JenesisLab",
+      name: "Moonjaya",
       url: FRONTEND_PLATFORM_URL,
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web",

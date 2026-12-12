@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title description">
-  <title id="title">JenesisLab Brain Heart J concept</title>
-  <desc id="description">An abstract brain whose center seam becomes a subtle heart and meets the unchanged Jenesis J-tail.</desc>
+  <title id="title">Moonjaya Brain Heart J concept</title>
+  <desc id="description">An abstract brain whose center seam becomes a subtle heart and meets the unchanged hook.</desc>
   <rect width="64" height="64" rx="18" fill="#7188FF"/>
   <g transform="translate(8 8) scale(2)" fill="none" stroke="#171716" stroke-linecap="round" stroke-linejoin="round">
     <path
@@ -31,7 +31,7 @@
       stroke-width="1.65"
     />
 
-    <!-- Original Jenesis J-tail: geometry intentionally unchanged. -->
+    <!-- Original hook: geometry intentionally unchanged. -->
     <path
       d="M12 16.4v1.15a4 4 0 0 1-4 4H6.7"
       stroke-width="2.2"

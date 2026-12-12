@@ -29,7 +29,7 @@ export default function SolutionsPage() {
               </span>
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-              Whether you&apos;re a solo researcher, a creative team, or an enterprise — JenesisLab adapts to how you work.
+              Whether you&apos;re a solo researcher, a creative team, or an enterprise — Moonjaya adapts to how you work.
             </p>
           </div>
         </div>

@@ -5,7 +5,7 @@ import { readFileSync, readdirSync, existsSync } from "node:fs"
 import { join } from "node:path"
 
 const OUT = join(process.cwd(), "out")
-const SITE = "https://www.jenesisai.org"
+const SITE = "https://www.moonjaya.com"
 const pages = readdirSync(OUT).filter((f) => f.endsWith(".html") && f !== "404.html")
 
 let errors = 0
