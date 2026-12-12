@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
+import { CONTACT_EMAIL } from "@/lib/config"
 
 export const metadata: Metadata = {
   title: "JenesisLab-Agent",
@@ -14,7 +15,6 @@ export const metadata: Metadata = {
 // The agent's own description, linked from its User-Agent token
 // (browser-ai agent-identity.js) and from its Cloudflare Verified submission
 // (JEN-66). Keep it in step with those two.
-const CONTACT = "jithin.pothireddy@jenesislab.com"
 const AGENT_URL = "https://api.jenesislab.com"
 const DIRECTORY_URL = `${AGENT_URL}/.well-known/http-message-signatures-directory`
 const TOKEN = "JenesisLab-Agent/1.0 (+https://jenesislab.com/agent)"
@@ -100,8 +100,8 @@ export default function AgentPage() {
 
           <p className="text-muted-foreground leading-relaxed">
             Questions or a problem with our agent on your site? Email{" "}
-            <a href={`mailto:${CONTACT}`} className="text-indigo-500 hover:underline">
-              {CONTACT}
+            <a href={`mailto:${CONTACT_EMAIL}`} className="text-indigo-500 hover:underline">
+              {CONTACT_EMAIL}
             </a>
             .
           </p>

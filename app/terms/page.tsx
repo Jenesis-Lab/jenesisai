@@ -1,11 +1,12 @@
 import type { Metadata } from "next"
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
+import { CONTACT_EMAIL } from "@/lib/config"
 
 export const metadata: Metadata = {
   title: "Terms of Service",
   description:
-    "The terms that govern your use of JenesisAI — accounts, subscriptions and credits, acceptable use, content ownership, and AI output disclaimers.",
+    "The terms that govern your use of JenesisLab — accounts, subscriptions and credits, acceptable use, content ownership, and AI output disclaimers.",
   alternates: {
     canonical: "/terms",
   },
@@ -19,13 +20,13 @@ export default function TermsPage() {
       <main className="pt-32 pb-24">
         <div className="container mx-auto px-6 max-w-3xl">
           <h1 className="text-4xl font-bold tracking-tight mb-3">Terms of Service</h1>
-          <p className="text-muted-foreground text-sm mb-12">Last updated: December 4, 2026</p>
+          <p className="text-muted-foreground text-sm mb-12">Last updated: December 12, 2026</p>
 
           <div className="space-y-10 text-sm leading-relaxed text-muted-foreground [&_h2]:text-foreground [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:mb-3 [&_strong]:text-foreground">
             <section>
               <h2>1. Agreement</h2>
               <p>
-                These Terms of Service (&quot;Terms&quot;) govern your use of the JenesisAI websites and applications (the
+                These Terms of Service (&quot;Terms&quot;) govern your use of the JenesisLab websites and applications (the
                 &quot;Service&quot;). By creating an account or using the Service, you agree to these Terms. If you use the
                 Service on behalf of an organization, you represent that you have authority to bind that organization.
               </p>
@@ -34,7 +35,7 @@ export default function TermsPage() {
             <section>
               <h2>2. The Service</h2>
               <p>
-                JenesisAI is an AI-powered visual workspace: agentic research, canvas boards, document and media tools,
+                JenesisLab is an AI-powered visual workspace: agentic research, canvas boards, document and media tools,
                 browser and code agents, and publishing features. We may add, change, or remove features as the product
                 evolves.
               </p>
@@ -114,7 +115,7 @@ export default function TermsPage() {
             <section>
               <h2>8. Intellectual property</h2>
               <p>
-                The Service, including its software, design, and branding, is owned by JenesisAI and its licensors. These
+                The Service, including its software, design, and branding, is owned by JenesisLab and its licensors. These
                 Terms do not grant you any rights to our trademarks or branding.
               </p>
             </section>
@@ -126,7 +127,7 @@ export default function TermsPage() {
                 warrant that the Service will be uninterrupted, error-free, or that outputs will be accurate.
               </p>
               <p>
-                To the maximum extent permitted by law, JenesisAI will not be liable for indirect, incidental, special,
+                To the maximum extent permitted by law, JenesisLab will not be liable for indirect, incidental, special,
                 consequential, or punitive damages, or for lost profits or data. Our total liability for any claim relating
                 to the Service is limited to the amount you paid us in the twelve months before the claim arose.
               </p>
@@ -152,8 +153,8 @@ export default function TermsPage() {
               <h2>12. Contact</h2>
               <p>
                 Questions about these Terms? Email{" "}
-                <a href="mailto:jenesisai25@gmail.com" className="text-indigo-500 hover:underline">
-                  jenesisai25@gmail.com
+                <a href={`mailto:${CONTACT_EMAIL}`} className="text-indigo-500 hover:underline">
+                  {CONTACT_EMAIL}
                 </a>
                 .
               </p>

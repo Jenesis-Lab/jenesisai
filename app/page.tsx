@@ -292,7 +292,7 @@ export default function Home() {
                 Research meets creation
               </h2>
               <p className="text-muted-foreground leading-relaxed mb-6">
-                JenesisAI combines conversational AI with a visual canvas — giving you a single surface to go from question to finished output. Research flows directly into your workspace, and every step is powered by autonomous agents.
+                JenesisLab combines conversational AI with a visual canvas — giving you a single surface to go from question to finished output. Research flows directly into your workspace, and every step is powered by autonomous agents.
               </p>
               <p className="text-muted-foreground leading-relaxed text-sm">
                 Where research and creation become one layer. Whether you&apos;re analyzing markets, building a report, or preparing a presentation — the platform handles the research, organization, and layout so you can focus on the thinking.
@@ -528,7 +528,7 @@ export default function Home() {
                 <div className="absolute inset-6 rounded-full overflow-hidden border border-border/50 shadow-2xl">
                   <Image
                     src="/workflow-visualization.webp"
-                    alt="JenesisAI Intelligence Layer"
+                    alt="JenesisLab Intelligence Layer"
                     width={600}
                     height={600}
                     className="w-full h-full object-cover"
@@ -598,7 +598,7 @@ export default function Home() {
                   <div className="relative w-full h-full rounded-full overflow-hidden border-2 border-border/40 shadow-2xl">
                     <Image
                       src="/workflow-visualization.webp"
-                      alt="JenesisAI Intelligence Layer — Sources to Outputs"
+                      alt="JenesisLab Intelligence Layer — Sources to Outputs"
                       width={600}
                       height={600}
                       className="w-full h-full object-cover"
@@ -658,7 +658,7 @@ export default function Home() {
               See What Others Are Building
             </h2>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-8">
-              Explore what others are building. From research reports to visual presentations, see what&apos;s possible with JenesisAI.
+              Explore what others are building. From research reports to visual presentations, see what&apos;s possible with JenesisLab.
             </p>
           </div>
 

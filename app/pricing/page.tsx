@@ -189,7 +189,7 @@ export default function PricingPage() {
         <div className="max-w-4xl mx-auto px-6 mt-32">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold mb-4">Frequently Asked Questions</h2>
-            <p className="text-muted-foreground">Everything you need to know about JenesisAI</p>
+            <p className="text-muted-foreground">Everything you need to know about JenesisLab</p>
           </div>
 
           <div className="space-y-4">

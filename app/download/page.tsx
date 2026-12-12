@@ -1,7 +1,7 @@
 "use client"
 
 /**
- * /download — the one public place to get JenesisAI Desktop.
+ * /download — the one public place to get JenesisLab Desktop.
  *
  * Reads the SAME manifest the app uses (`GET /downloads/desktop` on the
  * platform API), so installer links live in exactly one place — the backend
@@ -84,12 +84,12 @@ export default function DownloadPage() {
       <Navbar />
       <main className="container mx-auto px-6 pt-32 pb-24">
         <section className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">JenesisAI Desktop</p>
+          <p className="text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">JenesisLab Desktop</p>
           <h1 className="mt-3 text-4xl font-semibold tracking-tight text-foreground sm:text-5xl" style={{ textWrap: "balance" }}>
             Install once. Work from anywhere.
           </h1>
           <p className="mx-auto mt-4 max-w-[52ch] text-lg text-muted-foreground" style={{ textWrap: "balance" }}>
-            Put JenesisAI on your Mac, Windows PC, or Linux computer and sign in. From then on your phone and the web can
+            Put JenesisLab on your Mac, Windows PC, or Linux computer and sign in. From then on your phone and the web can
             send work to that computer whenever it’s on — its files, its tools, its logins.
           </p>
 
@@ -130,7 +130,7 @@ export default function DownloadPage() {
                   The desktop app is coming soon.
                 </p>
                 <Button asChild variant="outline" size="lg" className="h-12 px-6">
-                  <Link href={FRONTEND_PLATFORM_URL}>Use JenesisAI on the web</Link>
+                  <Link href={FRONTEND_PLATFORM_URL}>Use JenesisLab on the web</Link>
                 </Button>
               </>
             ) : (

@@ -1,12 +1,13 @@
 import type { Metadata } from "next"
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
+import { CONTACT_EMAIL } from "@/lib/config"
 import { ShieldCheck, Lock, CreditCard, Server, KeyRound, Mail } from "lucide-react"
 
 export const metadata: Metadata = {
   title: "Security",
   description:
-    "How JenesisAI protects your data — encryption in transit and at rest, AWS infrastructure, Stripe payment processing, and responsible disclosure.",
+    "How JenesisLab protects your data — encryption in transit and at rest, AWS infrastructure, Stripe payment processing, and responsible disclosure.",
   alternates: {
     canonical: "/security",
   },
@@ -16,7 +17,7 @@ const practices = [
   {
     icon: Lock,
     title: "Encryption",
-    body: "All traffic to and from JenesisAI is encrypted in transit with TLS (HTTPS). Data is encrypted at rest using industry-standard encryption provided by our cloud infrastructure.",
+    body: "All traffic to and from JenesisLab is encrypted in transit with TLS (HTTPS). Data is encrypted at rest using industry-standard encryption provided by our cloud infrastructure.",
   },
   {
     icon: Server,
@@ -47,7 +48,7 @@ export default function SecurityPage() {
 
       <main className="pt-32 pb-24">
         <div className="container mx-auto px-6 max-w-3xl">
-          <h1 className="text-4xl font-bold tracking-tight mb-3">Security at JenesisAI</h1>
+          <h1 className="text-4xl font-bold tracking-tight mb-3">Security at JenesisLab</h1>
           <p className="text-muted-foreground mb-12 leading-relaxed">
             Your research, boards, and documents are your work product. Protecting them is core to how we build.
           </p>
@@ -74,15 +75,15 @@ export default function SecurityPage() {
               <div>
                 <h2 className="text-lg font-semibold mb-2">Found a vulnerability?</h2>
                 <p className="text-muted-foreground text-sm leading-relaxed mb-3">
-                  We appreciate responsible disclosure. If you believe you&apos;ve found a security issue in JenesisAI,
+                  We appreciate responsible disclosure. If you believe you&apos;ve found a security issue in JenesisLab,
                   please email us with enough detail to reproduce it. We&apos;ll acknowledge your report promptly and keep
                   you updated as we investigate.
                 </p>
                 <a
-                  href="mailto:jenesisai25@gmail.com?subject=Security%20Report%20-%20JenesisAI"
+                  href={`mailto:${CONTACT_EMAIL}?subject=Security%20Report%20-%20JenesisLab`}
                   className="text-indigo-500 hover:underline text-sm font-medium"
                 >
-                  jenesisai25@gmail.com
+                  {CONTACT_EMAIL}
                 </a>
               </div>
             </div>

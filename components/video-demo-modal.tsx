@@ -13,7 +13,7 @@ interface VideoDemoModalProps {
 
 export function VideoDemoModal({ 
   videoUrl = "https://www.youtube.com/embed/ZFH5QsQWB4E?autoplay=1&rel=0", 
-  videoTitle = "JenesisAI Launch Demo" 
+  videoTitle = "JenesisLab Launch Demo" 
 }: VideoDemoModalProps) {
   const [open, setOpen] = useState(false)
 
@@ -37,7 +37,7 @@ export function VideoDemoModal({
           <DialogContent className="max-w-5xl p-0 overflow-hidden bg-black border-border/50 shadow-2xl">
             <DialogTitle className="sr-only">{videoTitle}</DialogTitle>
             <DialogDescription className="sr-only">
-              Watch a demonstration of JenesisAI&apos;s features and capabilities
+              Watch a demonstration of JenesisLab&apos;s features and capabilities
             </DialogDescription>
             
             <div className="relative w-full" style={{ paddingBottom: "56.25%" }}>

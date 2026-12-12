@@ -4,19 +4,19 @@ import { Inter } from "next/font/google"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { AnalyticsProvider } from "@/components/analytics-provider"
-import { SITE_URL, FRONTEND_PLATFORM_URL } from "@/lib/config"
+import { SITE_URL, FRONTEND_PLATFORM_URL, CONTACT_EMAIL } from "@/lib/config"
 
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "JenesisAI — The Visual Workspace Where Humans Interact with AI",
-    template: "%s | JenesisAI",
+    default: "JenesisLab — The Visual Workspace Where Humans Interact with AI",
+    template: "%s | JenesisLab",
   },
   description:
-    "Most AI tools give you answers. JenesisAI gives you a workspace. One-prompt boards, universal multi-media, shared workflows—explore at jenesisai.org. Start free.",
-  applicationName: "JenesisAI",
+    "Most AI tools give you answers. JenesisLab gives you a workspace. One-prompt boards, universal multi-media, shared workflows—explore at jenesisai.org. Start free.",
+  applicationName: "JenesisLab",
   keywords: [
     "AI workspace",
     "visual canvas",
@@ -41,26 +41,26 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "JenesisAI — The Visual Workspace Where Humans Interact with AI",
+    title: "JenesisLab — The Visual Workspace Where Humans Interact with AI",
     description:
       "The workspace of the future isn't a document—it's a visual, explorable knowledge board. Learn, build, and share as naturally as you think.",
     type: "website",
     url: SITE_URL,
-    siteName: "JenesisAI",
+    siteName: "JenesisLab",
     locale: "en_US",
     images: [
       {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "The JenesisAI visual workspace — agentic research, canvas boards, and live previews",
+        alt: "The JenesisLab visual workspace — agentic research, canvas boards, and live previews",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
     site: "@jenesisai",
-    title: "JenesisAI — The Visual Workspace Where Humans Interact with AI",
+    title: "JenesisLab — The Visual Workspace Where Humans Interact with AI",
     description:
       "The workspace of the future isn't a document—it's a visual, explorable knowledge board. Explore at jenesisai.org.",
     images: ["/og-image.jpg"],
@@ -73,10 +73,10 @@ const structuredData = {
     {
       "@type": "Organization",
       "@id": `${SITE_URL}/#organization`,
-      name: "JenesisAI",
+      name: "JenesisLab",
       url: SITE_URL,
       logo: `${SITE_URL}/logo.svg`,
-      email: "jenesisai25@gmail.com",
+      email: CONTACT_EMAIL,
       sameAs: [
         "https://x.com/jenesisai",
         "https://github.com/Jenesis-Lab",
@@ -87,12 +87,12 @@ const structuredData = {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
       url: SITE_URL,
-      name: "JenesisAI",
+      name: "JenesisLab",
       publisher: { "@id": `${SITE_URL}/#organization` },
     },
     {
       "@type": "SoftwareApplication",
-      name: "JenesisAI",
+      name: "JenesisLab",
       url: FRONTEND_PLATFORM_URL,
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web",

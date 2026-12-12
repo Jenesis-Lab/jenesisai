@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 256" role="img" aria-labelledby="title">
-  <title id="title">Animated JenesisAI Cognitive J logo</title>
+  <title id="title">Animated JenesisLab Cognitive J logo</title>
   <style>
     .tile { transform-box: fill-box; transform-origin: center; animation: tile-in 700ms cubic-bezier(.16,1,.3,1) both; }
     .draw { opacity: 0; stroke-dasharray: 1; stroke-dashoffset: 1; animation: line-in 620ms cubic-bezier(.22,1,.36,1) both; }
@@ -22,5 +22,5 @@
     <path class="draw folds" pathLength="1" d="M8.35 5.3c-1.1.8-1.2 2.15-.3 3.05M4.5 8.55c1.2-.35 2.5.2 2.9 1.2M5.1 13c1.1-.35 2.3.15 2.75 1.15M9 9.1c1.1.35 1.45 1.4.8 2.35M15.65 5.3c1.1.8 1.2 2.15.3 3.05M19.5 8.55c-1.2-.35-2.5.2-2.9 1.2M18.9 13c-1.1-.35-2.3.15-2.75 1.15M15 9.1c-1.1.35-1.45 1.4-.8 2.35" stroke-width="1.55"/>
     <path class="draw tail" pathLength="1" d="M12 16.4v1.15a4 4 0 0 1-4 4H6.7" stroke-width="2.2"/>
   </g>
-  <text class="wordmark" x="310" y="160" fill="#F3F1EB" font-family="Iowan Old Style, Palatino Linotype, Palatino, Georgia, serif" font-size="94" font-weight="600" letter-spacing="-3">JenesisAI</text>
+  <text class="wordmark" x="310" y="160" fill="#F3F1EB" font-family="Iowan Old Style, Palatino Linotype, Palatino, Georgia, serif" font-size="94" font-weight="600" letter-spacing="-3">JenesisLab</text>
 </svg>

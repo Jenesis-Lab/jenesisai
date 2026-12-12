@@ -84,7 +84,7 @@ export function ProductInAction() {
             Recorded in the app
           </div>
           <h2 id="product-in-action-heading" className="text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight mb-4">
-            See JenesisAI in action
+            See JenesisLab in action
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
             Real sessions in the workspace, start to finish. No mockups.

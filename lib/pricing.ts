@@ -207,7 +207,7 @@ export function buildPricingFaq(plans: PricingPlan[]): PricingFaqEntry[] {
     {
       q: "What are Credits?",
       a:
-        "Credits are the currency used within JenesisAI to perform AI actions. Every time you chat with an agent, run a task, or use an extension, it consumes credits. " +
+        "Credits are the currency used within JenesisLab to perform AI actions. Every time you chat with an agent, run a task, or use an extension, it consumes credits. " +
         "What you are charged is derived from what the request actually cost to run, so a short question costs a fraction of a long research task, and a cheaper model costs less than a frontier one. " +
         "Reusing context you have already sent costs less too, because the saving our providers give us for it is passed on rather than kept.",
     },

@@ -1,6 +1,6 @@
 "use client"
 
-// Wordmarks of the AI model families JenesisAI routes to. Rendered as text on
+// Wordmarks of the AI model families JenesisLab routes to. Rendered as text on
 // purpose: no third-party logo files to license, no external image requests.
 const MODELS = [
   "OpenAI GPT",

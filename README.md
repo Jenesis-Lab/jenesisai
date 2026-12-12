@@ -1,4 +1,4 @@
-# JenesisAI
+# JenesisLab
 
 <p align="center">
   <strong>The visual workspace where humans interact with AI</strong>
@@ -14,21 +14,21 @@
 
 ---
 
-Most AI tools give you **answers**. **JenesisAI** gives you a **workspace**—one-prompt boards, universal multi-media, and shared workflows on a single visual canvas. Research, build, and share as naturally as you think.
+Most AI tools give you **answers**. **JenesisLab** gives you a **workspace**—one-prompt boards, universal multi-media, and shared workflows on a single visual canvas. Research, build, and share as naturally as you think.
 
 ## ▶️ See it in action
 
-**[Watch the JenesisAI Launch Demo](https://www.youtube.com/watch?v=ZFH5QsQWB4E)**
+**[Watch the JenesisLab Launch Demo](https://www.youtube.com/watch?v=ZFH5QsQWB4E)**
 
-[![JenesisAI Launch Demo](https://img.youtube.com/vi/ZFH5QsQWB4E/maxresdefault.jpg)](https://www.youtube.com/watch?v=ZFH5QsQWB4E)
+[![JenesisLab Launch Demo](https://img.youtube.com/vi/ZFH5QsQWB4E/maxresdefault.jpg)](https://www.youtube.com/watch?v=ZFH5QsQWB4E)
 
 *One prompt → full research boards, live agents, and a visual canvas—all in one place.*
 
 ---
 
-## Why JenesisAI?
+## Why JenesisLab?
 
-| | **Traditional AI tools** | **JenesisAI** |
+| | **Traditional AI tools** | **JenesisLab** |
 |---|---------------------------|---------------|
 | **Output** | Single answers, chat threads | Visual boards: cards, slides, maps, code |
 | **Research** | Copy-paste between tools | Agents search, cite, and lay out on one canvas |
@@ -69,7 +69,7 @@ This **landing site** is built with:
 - **UI:** [React 19](https://react.dev/), [Tailwind CSS](https://tailwindcss.com/), [Radix UI](https://www.radix-ui.com/)
 - **Deployment:** GitHub Actions → AWS Amplify (see [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml))
 
-The **JenesisAI platform** (app.jenesisai.org) is a separate codebase.
+The **JenesisLab platform** (app.jenesisai.org) is a separate codebase.
 
 ---
 
@@ -100,7 +100,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## License
 
-Proprietary. © 2026 JenesisAI. All rights reserved.
+Proprietary. © 2026 JenesisLab. All rights reserved.
 
 ---
 

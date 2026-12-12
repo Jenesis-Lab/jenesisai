@@ -5,6 +5,7 @@ import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
 import { Mail, MapPin, ArrowRight } from "lucide-react"
 import { trackContactClick } from "@/lib/analytics"
+import { CONTACT_EMAIL } from "@/lib/config"
 
 export default function ContactPage() {
   return (
@@ -42,8 +43,8 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <p className="text-sm text-muted-foreground mb-1">Email</p>
-                      <a href="mailto:jenesisai25@gmail.com" className="font-medium hover:text-indigo-400 transition-colors">
-                        jenesisai25@gmail.com
+                      <a href={`mailto:${CONTACT_EMAIL}`} className="font-medium hover:text-indigo-400 transition-colors">
+                        {CONTACT_EMAIL}
                       </a>
                     </div>
                   </div>
@@ -93,7 +94,7 @@ export default function ContactPage() {
                   className="border-border text-foreground hover:bg-accent bg-transparent"
                 >
                   <a 
-                    href="mailto:jenesisai25@gmail.com?subject=Enterprise%20Inquiry%20-%20JenesisAI"
+                    href={`mailto:${CONTACT_EMAIL}?subject=Enterprise%20Inquiry%20-%20JenesisLab`}
                     onClick={() => trackContactClick('enterprise')}
                   >
                     Contact Enterprise Sales
@@ -135,7 +136,7 @@ export default function ContactPage() {
                     size="lg"
                   >
                     <a 
-                      href="mailto:jenesisai25@gmail.com?subject=Inquiry%20from%20JenesisAI%20Website"
+                      href={`mailto:${CONTACT_EMAIL}?subject=Inquiry%20from%20JenesisLab%20Website`}
                       onClick={() => trackContactClick('email')}
                     >
                       <Mail className="mr-2 h-5 w-5" />
@@ -144,7 +145,7 @@ export default function ContactPage() {
                   </Button>
 
                   <p className="text-xs text-muted-foreground text-center">
-                    Or send an email directly to <a href="mailto:jenesisai25@gmail.com" className="text-indigo-400 hover:underline">jenesisai25@gmail.com</a>
+                    Or send an email directly to <a href={`mailto:${CONTACT_EMAIL}`} className="text-indigo-400 hover:underline">{CONTACT_EMAIL}</a>
                   </p>
                 </div>
               </div>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
+import { CONTACT_EMAIL } from "@/lib/config"
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -17,7 +18,6 @@ export const metadata: Metadata = {
 // (jenesisai-ui src/pages/Privacy.tsx) and the AI services the iOS/Android
 // apps list before asking permission (jenesisai-ui src/lib/privacy/aiConsent.ts)
 // say the same thing: change all three together.
-const CONTACT = "jithin.pothireddy@jenesislab.com"
 
 const AI_SERVICES: Array<[string, string]> = [
   [
@@ -52,8 +52,8 @@ const OTHER_PROVIDERS: Array<[string, string]> = [
 ]
 
 const Contact = () => (
-  <a href={`mailto:${CONTACT}`} className="text-indigo-500 hover:underline">
-    {CONTACT}
+  <a href={`mailto:${CONTACT_EMAIL}`} className="text-indigo-500 hover:underline">
+    {CONTACT_EMAIL}
   </a>
 )
 

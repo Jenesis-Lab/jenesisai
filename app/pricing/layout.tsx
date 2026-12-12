@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const ultra = plans.find((plan) => plan.id === "pro")
 
   const description = free
-    ? `Simple, transparent JenesisAI pricing. Start free with ${creditsInWords(
+    ? `Simple, transparent JenesisLab pricing. Start free with ${creditsInWords(
         free.monthly_credits
       )} monthly credits — about ${free.agent_messages_per_month.toLocaleString(
         "en-US"
@@ -29,7 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
       }/mo) or ${ultra?.name ?? "Ultra"} ($${
         ultra?.price ?? 100
       }/mo) for premium models and team features.`
-    : "Simple, transparent JenesisAI pricing. Start free, upgrade as you grow."
+    : "Simple, transparent JenesisLab pricing. Start free, upgrade as you grow."
 
   return {
     title: "Pricing — Free, Pro & Ultra Plans",
@@ -38,7 +38,7 @@ export async function generateMetadata(): Promise<Metadata> {
       canonical: "/pricing",
     },
     openGraph: {
-      title: "JenesisAI Pricing — Free, Pro & Ultra Plans",
+      title: "JenesisLab Pricing — Free, Pro & Ultra Plans",
       description:
         "Start free, no credit card required. Upgrade to Pro or Ultra for more credits, premium models, and team collaboration.",
       url: "/pricing",
@@ -47,7 +47,7 @@ export async function generateMetadata(): Promise<Metadata> {
           url: "/og-image.jpg",
           width: 1200,
           height: 630,
-          alt: "The JenesisAI visual workspace — agentic research, canvas boards, and live previews",
+          alt: "The JenesisLab visual workspace — agentic research, canvas boards, and live previews",
         },
       ],
     },

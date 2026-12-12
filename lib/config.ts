@@ -2,6 +2,9 @@ export const FRONTEND_PLATFORM_URL = process.env.NEXT_PUBLIC_FRONTEND_PLATFORM_U
 
 export const SITE_URL = "https://www.jenesisai.org"
 
+/** The one public contact address, on every page that offers one. */
+export const CONTACT_EMAIL = "jithin.pothireddy@jenesislab.com"
+
 export const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || ""
 
 /** Platform API — the landing page reads the desktop-download manifest from
