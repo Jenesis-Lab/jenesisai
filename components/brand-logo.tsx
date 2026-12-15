@@ -14,11 +14,11 @@ export function BrandLogo({
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
       <Image
-        src="/logo.svg"
+        src="/brand/Moonjaya.svg"
         alt=""
         width={64}
         height={64}
-        className={`${markClassName} shrink-0`}
+        className={`${markClassName} shrink-0 rounded-[22%]`}
         aria-hidden
         unoptimized
       />

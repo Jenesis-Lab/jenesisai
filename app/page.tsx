@@ -1,5 +1,6 @@
 "use client"
 
+import { useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
@@ -7,6 +8,7 @@ import { ArrowRight, ChevronRight, Sparkles, Layers, Workflow, Bot, Globe, Shiel
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
 import { LogoCarousel } from "@/components/logo-carousel"
+import { CaptureBrand } from "@/components/capture-brand"
 import { HeroCarousel } from "@/components/hero-carousel"
 import { VideoDemoModal } from "@/components/video-demo-modal"
 import { UseCasesShowcase } from "@/components/use-cases-showcase"
@@ -14,6 +16,33 @@ import { ProductInAction } from "@/components/product-in-action"
 import { BOARDS_PREVIEW, OVERVIEW_IMAGE } from "@/lib/product-media"
 import { FRONTEND_PLATFORM_URL } from "@/lib/config"
 import { trackGetStarted, trackBoardsClick, trackContactClick } from "@/lib/analytics"
+
+function HeroMark() {
+  const [revealFailed, setRevealFailed] = useState(false)
+
+  return (
+    <picture>
+      {!revealFailed && (
+        <source
+          media="screen and (prefers-reduced-motion: no-preference)"
+          type="image/svg+xml"
+          srcSet="/brand/Moonjaya-reveal.svg"
+        />
+      )}
+      <Image
+        src="/brand/Moonjaya.svg"
+        alt=""
+        width={72}
+        height={72}
+        className="mx-auto mb-5 h-16 w-16 rounded-[22%] md:h-[72px] md:w-[72px]"
+        loading="eager"
+        fetchPriority="high"
+        unoptimized
+        onError={() => setRevealFailed(true)}
+      />
+    </picture>
+  )
+}
 
 export default function Home() {
   return (
@@ -45,16 +74,7 @@ export default function Home() {
         <div className="container mx-auto px-6">
           {/* Centered Hero */}
           <div className="max-w-4xl mx-auto text-center mb-10 md:mb-14">
-            <Image
-              src="/brand/jenesis-origin-motion-mark.svg"
-              alt=""
-              width={56}
-              height={56}
-              className="mx-auto mb-5 h-14 w-14"
-              aria-hidden
-              unoptimized
-              priority
-            />
+            <HeroMark />
             <h1 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold tracking-tight leading-[1.1] mb-4 md:mb-6 animate-in fade-in slide-in-from-bottom-4 duration-700">
               An Agentic Workspace
               <br />
@@ -273,7 +293,7 @@ export default function Home() {
           {/* Top: Image + Intro side by side */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 max-w-6xl mx-auto items-center mb-20">
             <div className="relative">
-              <div className="rounded-2xl overflow-hidden border border-border shadow-xl image-glow">
+              <div className="relative rounded-2xl overflow-hidden border border-border shadow-xl image-glow">
                 <Image
                   src={OVERVIEW_IMAGE.image}
                   alt={OVERVIEW_IMAGE.alt}
@@ -281,6 +301,7 @@ export default function Home() {
                   height={OVERVIEW_IMAGE.height}
                   className="w-full h-auto"
                 />
+                <CaptureBrand src={OVERVIEW_IMAGE.image} />
               </div>
             </div>
             <div>

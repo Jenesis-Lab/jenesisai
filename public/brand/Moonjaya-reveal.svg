@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="512" height="512" role="img" aria-labelledby="mj-reveal-name">
+  <title id="mj-reveal-name">Moonjaya</title>
+  <style>
+    /* The unanimated drawing is the complete mark. */
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .mj-crescent {
+        animation: mj-light 840ms ease-out backwards;
+      }
+      .mj-sweep {
+        stroke-dasharray: 226 226;
+        animation: mj-trace 840ms cubic-bezier(.35,.12,.3,1) backwards;
+      }
+      .mj-card {
+        animation: mj-rise 580ms cubic-bezier(.22,.68,.32,1) backwards;
+      }
+      .mj-first  { --mj-lift: 4px; animation-delay: 440ms; }
+      .mj-second { --mj-lift: 6px; animation-delay: 590ms; }
+      .mj-third  { --mj-lift: 8px; animation-delay: 740ms; }
+
+      @keyframes mj-light {
+        0%, 100% { mask: url(#mj-reveal-arc); }
+        0%       { opacity: 0; }
+        23%, 100% { opacity: 1; }
+      }
+      @keyframes mj-trace {
+        from { stroke-dashoffset: 226; }
+        to   { stroke-dashoffset: 36; }
+      }
+      @keyframes mj-rise {
+        0%   { opacity: 0; transform: translateY(var(--mj-lift)); }
+        68%  { opacity: 1; transform: translateY(-.55px); animation-timing-function: ease-in-out; }
+        100% { opacity: 1; transform: none; }
+      }
+    }
+  </style>
+  <defs>
+    <mask id="mj-reveal-arc" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <path class="mj-sweep" fill="none" stroke="white" stroke-width="34" stroke-linecap="round"
+            d="M88 16C46 19 28 40 28 63C28 83 44 99 65 99C88 99 109 82 114 45"/>
+    </mask>
+  </defs>
+  <path fill="#09132D" d="M0 0H128V128H0Z"/>
+  <path class="mj-crescent" fill="#9195FF" d="M68.5 19.3A45.6 45 0 1 0 109.6 64.6C100.2 79.1 86.4 88.7 70.8 88.7C52.2 88.7 37.9 73.7 37.9 56.2C37.9 39 52.1 24.4 68.5 19.3Z"/>
+  <g fill="#B6EAFF">
+    <g class="mj-card mj-first">
+      <rect x="-9" y="-11" width="18" height="22" rx="3.2" transform="translate(56 65.5) rotate(-22)"/>
+    </g>
+    <g class="mj-card mj-second">
+      <rect x="-8.25" y="-10.5" width="16.5" height="21" rx="3" transform="translate(79.5 54) rotate(-18)"/>
+    </g>
+    <g class="mj-card mj-third">
+      <rect x="-7.5" y="-10" width="15" height="20" rx="2.8" transform="translate(103 43) rotate(-15)"/>
+    </g>
+  </g>
+</svg>

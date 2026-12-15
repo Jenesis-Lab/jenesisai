@@ -62,6 +62,20 @@ for (const file of pages) {
   if (noAlt > 0) err(page, `${noAlt} <img> tags missing alt`)
   else ok(`all ${imgs.length} images have alt text`)
 
+  // Only the home hero may opt into motion. The static image is also the
+  // fallback for reduced motion and browsers without media query support.
+  if (page === "index") {
+    const hero = getAll(html, /<picture\b[^>]*>([\s\S]*?)<\/picture>/g)
+      .find((picture) => picture.includes("Moonjaya-reveal.svg"))
+    if (!hero?.includes('media="screen and (prefers-reduced-motion: no-preference)"') ||
+        !/<source[^>]+srcset="\/brand\/Moonjaya-reveal\.svg"/i.test(hero) ||
+        !/<img[^>]+src="\/brand\/Moonjaya\.svg"/.test(hero)) {
+      err(page, "missing motion preference or static fallback for the Moonjaya reveal")
+    }
+  } else if (html.includes("Moonjaya-reveal.svg")) {
+    err(page, "the reveal belongs on the home page only")
+  }
+
   // JSON-LD parses
   const ldBlocks = getAll(html, /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)
   for (const block of ldBlocks) {
@@ -85,6 +99,7 @@ for (const file of pages) {
   // Referenced local assets exist
   const assets = [
     ...getAll(html, /src="(\/[^"]+?\.(?:webp|png|jpg|svg|ico))[?"]/g),
+    ...getAll(html, /srcset="(\/[^"]+?\.svg)[?"]/gi),
     ...getAll(html, /href="(\/[^"]+?\.(?:webp|png|jpg|svg|ico))[?"]/g),
   ]
   for (const a of new Set(assets)) {
@@ -95,7 +110,10 @@ for (const file of pages) {
 
 // Site-level files
 console.log("\n— site files")
-for (const f of ["robots.txt", "sitemap.xml", "favicon.ico", "og-image.jpg", "icon.svg"]) {
+for (const f of [
+  "robots.txt", "sitemap.xml", "favicon.ico", "og-image.jpg", "icon.svg", "apple-icon.png",
+  "brand/Moonjaya.svg", "brand/Moonjaya-reveal.svg",
+]) {
   if (!existsSync(join(OUT, f))) err("site", `missing ${f}`)
   else ok(f)
 }

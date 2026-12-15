@@ -1,5 +1,6 @@
 import type React from "react"
 import type { Metadata } from "next"
+import { SOCIAL_IMAGE } from "@/lib/product-media"
 
 export const metadata: Metadata = {
   title: "Solutions — Research, Canvas & Team AI",
@@ -13,14 +14,7 @@ export const metadata: Metadata = {
     description:
       "From solo research to team collaboration — one agentic workspace for research, creation, and sharing.",
     url: "/solutions",
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "The Moonjaya visual workspace — agentic research, canvas boards, and live previews",
-      },
-    ],
+    images: [SOCIAL_IMAGE],
   },
 }
 

@@ -1,5 +1,6 @@
 import type React from "react"
 import type { Metadata } from "next"
+import { SOCIAL_IMAGE } from "@/lib/product-media"
 
 import { buildPricingFaq, fetchPricing, creditsInWords } from "@/lib/pricing"
 
@@ -42,14 +43,7 @@ export async function generateMetadata(): Promise<Metadata> {
       description:
         "Start free, no credit card required. Upgrade to Pro or Ultra for more credits, premium models, and team collaboration.",
       url: "/pricing",
-      images: [
-        {
-          url: "/og-image.jpg",
-          width: 1200,
-          height: 630,
-          alt: "The Moonjaya visual workspace — agentic research, canvas boards, and live previews",
-        },
-      ],
+      images: [SOCIAL_IMAGE],
     },
   }
 }

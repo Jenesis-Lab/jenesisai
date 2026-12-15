@@ -1,3 +1,5 @@
+> **Archived identity.** The current Moonjaya artwork is [the crescent and three cards](../../public/brand/Moonjaya.svg). The home page uses [the reveal](../../public/brand/Moonjaya-reveal.svg) when motion is enabled. The [original design files](legacy/) accompany the historical notes below.
+
 # JenesisAI — The Cognitive J
 
 ## Brand idea

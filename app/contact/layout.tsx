@@ -1,5 +1,6 @@
 import type React from "react"
 import type { Metadata } from "next"
+import { SOCIAL_IMAGE } from "@/lib/product-media"
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -12,14 +13,7 @@ export const metadata: Metadata = {
     title: "Contact Moonjaya",
     description: "Questions, feedback, or enterprise inquiries — get in touch with the Moonjaya team.",
     url: "/contact",
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "The Moonjaya visual workspace — agentic research, canvas boards, and live previews",
-      },
-    ],
+    images: [SOCIAL_IMAGE],
   },
 }
 

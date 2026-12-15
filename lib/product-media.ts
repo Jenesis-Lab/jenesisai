@@ -4,6 +4,13 @@
  * h264 mp4 clips with a webp poster). Swap files here to refresh the page.
  */
 
+export const SOCIAL_IMAGE = {
+  url: "/og-image.jpg",
+  width: 1200,
+  height: 630,
+  alt: "The Moonjaya logo beside a research comparison on the canvas",
+}
+
 export type HeroSlide = {
   id: number
   title: string

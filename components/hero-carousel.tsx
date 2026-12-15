@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import Image from "next/image"
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from "@/components/ui/carousel"
 import { ChevronLeft, ChevronRight } from "lucide-react"
+import { CaptureBrand, capturePosition } from "@/components/capture-brand"
 import { HERO_SLIDES } from "@/lib/product-media"
 
 const slides = HERO_SLIDES
@@ -76,38 +77,28 @@ export function HeroCarousel() {
               <div className="relative rounded-xl md:rounded-2xl border border-border/50 overflow-hidden shadow-2xl bg-background group w-full">
                 {/* Image Container */}
                 <div className="relative w-full aspect-[16/10] md:aspect-video overflow-hidden bg-background">
-                  {slide.darkImage ? (
-                    <>
-                      {/* Light mode image */}
-                      <Image
-                        src={slide.lightImage}
-                        alt={slide.alt}
-                        fill
-                        className="object-cover object-top dark:hidden transition-transform duration-500 group-hover:scale-[1.02]"
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 90vw, 1200px"
-                        priority={index === 0}
-                      />
-                      {/* Dark mode image */}
-                      <Image
-                        src={slide.darkImage}
-                        alt={slide.alt}
-                        fill
-                        className="object-cover object-top hidden dark:block transition-transform duration-500 group-hover:scale-[1.02]"
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 90vw, 1200px"
-                        priority={index === 0}
-                      />
-                    </>
-                  ) : (
+                  <div className="absolute inset-0 origin-top-left transition-transform duration-500 group-hover:scale-[1.02]">
                     <Image
                       src={slide.lightImage}
                       alt={slide.alt}
                       fill
-                      className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+                      className={`object-cover ${capturePosition(slide.lightImage)} ${slide.darkImage ? "dark:hidden" : ""}`}
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 90vw, 1200px"
                       priority={index === 0}
                     />
-                  )}
-                  
+                    {slide.darkImage && (
+                      <Image
+                        src={slide.darkImage}
+                        alt={slide.alt}
+                        fill
+                        className={`object-cover ${capturePosition(slide.lightImage)} hidden dark:block`}
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 90vw, 1200px"
+                        priority={index === 0}
+                      />
+                    )}
+                    <CaptureBrand src={slide.lightImage} />
+                  </div>
+
                   {/* Standard bottom-fade overlay over the image for caption readability */}
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent" />
                   

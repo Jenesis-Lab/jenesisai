@@ -5,6 +5,7 @@ import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { AnalyticsProvider } from "@/components/analytics-provider"
 import { SITE_URL, FRONTEND_PLATFORM_URL, CONTACT_EMAIL } from "@/lib/config"
+import { SOCIAL_IMAGE } from "@/lib/product-media"
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -48,14 +49,7 @@ export const metadata: Metadata = {
     url: SITE_URL,
     siteName: "Moonjaya",
     locale: "en_US",
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "The Moonjaya visual workspace — agentic research, canvas boards, and live previews",
-      },
-    ],
+    images: [SOCIAL_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
@@ -63,7 +57,7 @@ export const metadata: Metadata = {
     title: "Moonjaya — The Visual Workspace Where Humans Interact with AI",
     description:
       "The workspace of the future isn't a document—it's a visual, explorable knowledge board. Explore at moonjaya.com.",
-    images: ["/og-image.jpg"],
+    images: [SOCIAL_IMAGE],
   },
 }
 
@@ -75,7 +69,7 @@ const structuredData = {
       "@id": `${SITE_URL}/#organization`,
       name: "Moonjaya",
       url: SITE_URL,
-      logo: `${SITE_URL}/logo.svg`,
+      logo: `${SITE_URL}/brand/Moonjaya.svg`,
       email: CONTACT_EMAIL,
       sameAs: [
         "https://x.com/jenesisai",
