@@ -118,8 +118,8 @@ export function HeroCarousel() {
         </CarouselContent>
         
         {/* Navigation Arrows */}
-        <CarouselPrevious className="-left-12 lg:-left-16 h-12 w-12 bg-background/95 backdrop-blur-md border-border/70 hover:bg-background hover:border-primary/50 hover:scale-110 transition-all shadow-xl" />
-        <CarouselNext className="-right-12 lg:-right-16 h-12 w-12 bg-background/95 backdrop-blur-md border-border/70 hover:bg-background hover:border-primary/50 hover:scale-110 transition-all shadow-xl" />
+        <CarouselPrevious className="hidden md:inline-flex -left-12 lg:-left-16 h-12 w-12 bg-background/95 backdrop-blur-md border-border/70 hover:bg-background hover:border-primary/50 hover:scale-110 transition-all shadow-xl" />
+        <CarouselNext className="hidden md:inline-flex -right-12 lg:-right-16 h-12 w-12 bg-background/95 backdrop-blur-md border-border/70 hover:bg-background hover:border-primary/50 hover:scale-110 transition-all shadow-xl" />
       </Carousel>
 
       {/* Dot Indicators */}

@@ -724,7 +724,7 @@ export default function Home() {
       </section>
 
       {/* ─── CTA Section ─── */}
-      <section className="py-32 relative">
+      <section className="py-32 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-indigo-500/[0.05] to-transparent pointer-events-none" />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-gradient-to-r from-indigo-500/8 via-purple-500/8 to-indigo-500/8 rounded-full blur-3xl pointer-events-none" />
         <div className="container mx-auto px-6 relative">
