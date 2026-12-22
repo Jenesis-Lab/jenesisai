@@ -48,7 +48,7 @@ export default function DownloadPage() {
   }, [attempt])
 
   const manifest = typeof availability === "object" ? availability : null
-  const choices = manifest?.installers.filter((installer) => installer.key !== primary?.key) ?? []
+  const choices = manifest?.installers ?? []
   const status = availability === "loading" ? "Checking for desktop installers…"
     : availability === "failed" ? "We couldn’t check which installers are available."
     : !availability.installers.length ? "No desktop installers are available right now."
@@ -67,15 +67,14 @@ export default function DownloadPage() {
           </p>
 
           <div className="mt-8 flex flex-col items-center gap-3">
-            <Button asChild size="lg" className="h-auto min-h-12 max-w-full whitespace-normal px-5 text-base">
-              {primary ? (
-                <a href={primary.url} data-platform={primary.key}>
-                  <Download aria-hidden />
-                  Download for {primary.label}
-                </a>
-              ) : (
-                <a href={FRONTEND_PLATFORM_URL}>Use Moonjaya on the web</a>
-              )}
+            {/* Keep every link in place. A late device match changes emphasis only. */}
+            <Button
+              asChild
+              variant={primary ? "outline" : "default"}
+              size="lg"
+              className="h-auto min-h-12 max-w-full whitespace-normal px-5 text-base"
+            >
+              <a href={FRONTEND_PLATFORM_URL}>Use Moonjaya on the web</a>
             </Button>
             <p role="status" className="text-sm text-muted-foreground">{status}</p>
             {availability === "failed" && PLATFORM_API_URL && (
@@ -84,21 +83,23 @@ export default function DownloadPage() {
                 setAttempt((count) => count + 1)
               }}>Check again</Button>
             )}
-            {primary && (
-              <a href={FRONTEND_PLATFORM_URL} className="text-sm underline underline-offset-4">Use Moonjaya on the web</a>
-            )}
             {choices.length > 0 && (
-              <div className="mt-4 border-t border-border pt-5">
-                <h2 className="text-sm font-medium">
-                  {primary ? "Other installers" : "Choose an installer for your computer"}
-                </h2>
-                <ul className="mt-2 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm">
+              <div className="mt-4 w-full border-t border-border pt-5">
+                <h2 className="text-sm font-medium">Choose an installer for your computer</h2>
+                <ul className="mt-3 flex flex-col items-center gap-2">
                   {choices.map(({ key, label, url }) => (
-                    <li key={key}>
-                      <a href={url} data-platform={key} className="inline-flex items-center gap-1.5 py-2 underline underline-offset-4">
-                        <Download className="h-4 w-4" aria-hidden />
-                        {label}
-                      </a>
+                    <li key={key} className="max-w-full">
+                      <Button
+                        asChild
+                        variant={primary?.key === key ? "default" : "outline"}
+                        size="lg"
+                        className="h-auto min-h-12 max-w-full whitespace-normal px-5 text-base"
+                      >
+                        <a href={url} data-platform={key} data-recommended={primary?.key === key || undefined}>
+                          <Download aria-hidden />
+                          Download for {label}
+                        </a>
+                      </Button>
                     </li>
                   ))}
                 </ul>
