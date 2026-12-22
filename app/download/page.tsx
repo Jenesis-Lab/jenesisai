@@ -1,140 +1,109 @@
 "use client"
 
-/**
- * /download — the one public place to get Moonjaya Desktop.
- *
- * Reads the SAME manifest the app uses (`GET /downloads/desktop` on the
- * platform API), so installer links live in exactly one place — the backend
- * environment — and this page can never advertise a build that is not
- * published. Until installers exist it says so, and offers the web app.
- *
- * Copy is one thesis line and one sentence of what "connected" means; the
- * primary button is the visitor's own platform (a default, not a
- * restriction — every published build is listed).
- */
-
-import { useEffect, useMemo, useState } from "react"
-import Link from "next/link"
-import { Apple, Download, Laptop, Monitor, Smartphone, Terminal } from "lucide-react"
+import { useEffect, useState } from "react"
+import { Download } from "lucide-react"
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
 import { Button } from "@/components/ui/button"
 import { FRONTEND_PLATFORM_URL, PLATFORM_API_URL } from "@/lib/config"
+import { compatibleInstaller, readDesktopManifest, type DesktopManifest, type Installer } from "@/lib/desktop-downloads"
 
-const API_URL = PLATFORM_API_URL
-
-type PlatformKey = "mac-arm64" | "mac-x64" | "windows-x64" | "linux-x64"
-interface Platform { key: PlatformKey; label: string; kind: string; url: string }
-interface Manifest {
-  version: string | null
-  platforms: Platform[]
-  available: boolean
-  suggested: PlatformKey | null
-}
-
-const ICON: Record<PlatformKey, typeof Apple> = {
-  "mac-arm64": Apple,
-  "mac-x64": Apple,
-  "windows-x64": Monitor,
-  "linux-x64": Terminal,
-}
-
-function detect(): PlatformKey | null {
-  if (typeof navigator === "undefined") return null
-  const ua = navigator.userAgent.toLowerCase()
-  if (ua.includes("iphone") || ua.includes("ipad") || ua.includes("ipod")) return null
-  if (ua.includes("macintosh") && navigator.maxTouchPoints > 1) return null
-  if (ua.includes("windows")) return "windows-x64"
-  if (ua.includes("mac os") || ua.includes("macintosh")) return "mac-arm64"
-  if (ua.includes("linux") && !ua.includes("android")) return "linux-x64"
-  return null
-}
-
-function platformButtonLabel(key: PlatformKey): string {
-  if (key.startsWith("mac")) return "Download for Mac"
-  if (key.startsWith("windows")) return "Download for Windows"
-  return "Download for Linux"
-}
+type Availability = "loading" | "failed" | DesktopManifest
 
 export default function DownloadPage() {
-  const [manifest, setManifest] = useState<Manifest | null>(null)
-  const [failed, setFailed] = useState(!API_URL)
+  const [availability, setAvailability] = useState<Availability>(PLATFORM_API_URL ? "loading" : "failed")
+  const [primary, setPrimary] = useState<Installer | null>(null)
+  const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
-    if (!API_URL) return
-    let cancelled = false
-    fetch(`${API_URL.replace(/\/$/, "")}/downloads/desktop`)
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((m: Manifest) => { if (!cancelled) setManifest(m) })
-      .catch(() => { if (!cancelled) setFailed(true) })
-    return () => { cancelled = true }
-  }, [])
+    if (!PLATFORM_API_URL) return
+    const controller = new AbortController()
+    const timeout = window.setTimeout(() => controller.abort(), 15000)
+    let active = true
 
-  const suggested = manifest?.suggested ?? detect()
-  const primary = useMemo(() => {
-    if (!manifest) return null
-    return manifest.platforms.find((p) => p.key === suggested) ?? manifest.platforms[0] ?? null
-  }, [manifest, suggested])
-  const others = manifest && primary ? manifest.platforms.filter((p) => p.key !== primary.key) : []
-  const available = Boolean(manifest?.available && primary)
-  const onPhone = suggested === null
+    async function load() {
+      try {
+        const response = await fetch(`${PLATFORM_API_URL.replace(/\/$/, "")}/downloads/desktop`, {
+          signal: controller.signal,
+        })
+        if (!response.ok) throw new Error("Download check failed")
+        const manifest = readDesktopManifest(await response.json())
+        if (!active) return
+        setAvailability(manifest)
+        const match = await compatibleInstaller(manifest, navigator)
+        if (active) setPrimary(match)
+      } catch {
+        if (active) setAvailability("failed")
+      } finally {
+        window.clearTimeout(timeout)
+      }
+    }
+
+    void load()
+    return () => {
+      active = false
+      window.clearTimeout(timeout)
+      controller.abort()
+    }
+  }, [attempt])
+
+  const manifest = typeof availability === "object" ? availability : null
+  const choices = manifest?.installers ?? []
+  const status = availability === "loading" ? "Checking for desktop installers…"
+    : availability === "failed" ? "We couldn’t check which installers are available."
+    : !availability.installers.length ? "No desktop installers are available right now."
+    : availability.version ? `Desktop version ${availability.version}` : "Desktop installers available"
 
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
       <main className="container mx-auto px-6 pt-32 pb-24">
         <section className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">Moonjaya Desktop</p>
-          <h1 className="mt-3 text-4xl font-semibold tracking-tight text-foreground sm:text-5xl" style={{ textWrap: "balance" }}>
-            Install once. Work from anywhere.
+          <h1 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl" style={{ textWrap: "balance" }}>
+            Download Moonjaya Desktop
           </h1>
           <p className="mx-auto mt-4 max-w-[52ch] text-lg text-muted-foreground" style={{ textWrap: "balance" }}>
-            Put Moonjaya on your Mac, Windows PC, or Linux computer and sign in. From then on your phone and the web can
-            send work to that computer whenever it’s on — its files, its tools, its logins.
+            Connect your computer to Moonjaya to send it tasks from your phone or the web while it’s on.
           </p>
 
           <div className="mt-8 flex flex-col items-center gap-3">
-            {available && primary ? (
-              <>
-                <Button asChild size="lg" className="h-12 px-6 text-base">
-                  <a href={primary.url} data-platform={primary.key}>
-                    {(() => { const I = ICON[primary.key] ?? Download; return <I className="mr-2 h-5 w-5" aria-hidden /> })()}
-                    {platformButtonLabel(primary.key)}
-                  </a>
-                </Button>
-                <p className="text-sm text-muted-foreground">
-                  {primary.label}{manifest?.version ? ` · v${manifest.version}` : ""}
-                </p>
-                {others.length > 0 && (
-                  <p className="text-sm text-muted-foreground">
-                    Also for{" "}
-                    {others.map((p, i) => (
-                      <span key={p.key}>
-                        <a href={p.url} data-platform={p.key} className="text-foreground underline underline-offset-4">{p.label}</a>
-                        {i < others.length - 1 ? " · " : ""}
-                      </span>
-                    ))}
-                  </p>
-                )}
-                {onPhone && (
-                  <p className="mt-2 inline-flex items-center gap-2 text-sm text-muted-foreground">
-                    <Smartphone className="h-4 w-4" aria-hidden />
-                    You’re on a phone — open this page on your computer to install.
-                  </p>
-                )}
-              </>
-            ) : failed || (manifest && !manifest.available) ? (
-              <>
-                <p className="inline-flex items-center gap-2 text-base text-foreground">
-                  <Laptop className="h-5 w-5 text-muted-foreground" aria-hidden />
-                  The desktop app is coming soon.
-                </p>
-                <Button asChild variant="outline" size="lg" className="h-12 px-6">
-                  <Link href={FRONTEND_PLATFORM_URL}>Use Moonjaya on the web</Link>
-                </Button>
-              </>
-            ) : (
-              <p className="text-sm text-muted-foreground" role="status">Checking for the latest version…</p>
+            {/* Keep every link in place. A late device match changes emphasis only. */}
+            <Button
+              asChild
+              variant={primary ? "outline" : "default"}
+              size="lg"
+              className="h-auto min-h-12 max-w-full whitespace-normal px-5 text-base"
+            >
+              <a href={FRONTEND_PLATFORM_URL}>Use Moonjaya on the web</a>
+            </Button>
+            <p role="status" className="text-sm text-muted-foreground">{status}</p>
+            {availability === "failed" && PLATFORM_API_URL && (
+              <Button variant="outline" onClick={() => {
+                setAvailability("loading")
+                setAttempt((count) => count + 1)
+              }}>Check again</Button>
+            )}
+            {choices.length > 0 && (
+              <div className="mt-4 w-full border-t border-border pt-5">
+                <h2 className="text-sm font-medium">Choose an installer for your computer</h2>
+                <ul className="mt-3 flex flex-col items-center gap-2">
+                  {choices.map(({ key, label, url }) => (
+                    <li key={key} className="max-w-full">
+                      <Button
+                        asChild
+                        variant={primary?.key === key ? "default" : "outline"}
+                        size="lg"
+                        className="h-auto min-h-12 max-w-full whitespace-normal px-5 text-base"
+                      >
+                        <a href={url} data-platform={key} data-recommended={primary?.key === key || undefined}>
+                          <Download aria-hidden />
+                          Download for {label}
+                        </a>
+                      </Button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             )}
           </div>
         </section>
