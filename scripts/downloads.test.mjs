@@ -55,3 +55,34 @@ test("empty is a successful check, malformed or conflicting data is not", async 
   assert.throws(() => manifest({ ...mac, url: "http://example.test/file" }))
   assert.throws(() => manifest(mac, mac))
 })
+
+for (const url of ["https:assets.test/file.msi", "https:/assets.test/file.msi"]) {
+  test("reject a URL that resolves against the landing page: " + url, () => {
+    assert.notEqual(new URL(url).href, new URL(url, "https://landing.test/download").href)
+    assert.throws(() => manifest({ ...win, url }))
+  })
+}
+
+test("reject ambiguous installer links even alongside a valid platform", () => {
+  for (const url of [
+    "//assets.test/file", "/file", "file", "http://assets.test/file", "https://",
+    "https:///assets.test/file", "https:////assets.test/file", "https:\\\\assets.test\\file",
+    "https://assets.test\\file", "https://assets.test:/file", "https://assets.test:99999/file",
+    "https://@assets.test/file", "https://user:pass@assets.test/file",
+    " https://assets.test/file", "https://assets.test/file ", "https://assets.\ntest/file",
+    "https://assets.test/\u0000file", "https://assets.test/bad%2", "https://assets.test/file?x=%zz",
+  ]) assert.throws(() => manifest(mac, { ...win, url }), JSON.stringify(url))
+})
+
+test("preserve published HTTPS links exactly through selection, including signed queries", async () => {
+  for (const url of [
+    "https://assets.test/v2/Setup%20x64.msi?key=A%2fb%2BC%3D&n=1&n=2&empty=&sig=x+y",
+    "HTTPS://CDN.example.test:443//builds/app.msi?return=https%3A%2F%2Fapp.test%2F#install",
+    "https://[2001:db8::1]:8443/setup.msi?key=one%40two",
+  ]) {
+    const result = manifest(mac, { ...win, url })
+    assert.equal(result.installers[1].url, url)
+    assert.equal((await compatibleInstaller(result, device("Windows", "x86"))).url, url)
+    assert.equal(new URL(url, "https://landing.test/download").href, new URL(url).href)
+  }
+})

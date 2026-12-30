@@ -27,8 +27,14 @@ export function readDesktopManifest(data: unknown): DesktopManifest {
     const key: unknown = item.key
     if (!isPlatform(key)) continue
     if (typeof item.url !== "string") throw invalid
+    // A standalone URL parser repairs missing slashes. An HTTPS page can
+    // instead resolve the same string as a path on the landing site.
+    const authority = /^https:\/\/([^/?#]+)/i.exec(item.url)?.[1]
+    if (!authority || authority.includes("@") || authority.endsWith(":")) throw invalid
+    if (/[\\\s\p{Cc}]|%(?![\da-f]{2})/iu.test(item.url)) throw invalid
     const url = new URL(item.url)
     if (url.protocol !== "https:" || url.username || url.password) throw invalid
+    if (new URL(item.url, "https://landing.invalid/download").href !== url.href) throw invalid
     if (installers.some((installer) => installer.key === key)) throw invalid
     installers.push({ key, label: labels[key], url: item.url })
   }
