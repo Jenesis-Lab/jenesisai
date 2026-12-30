@@ -187,6 +187,11 @@ export function buildPricingFaq(plans: PricingPlan[]): PricingFaqEntry[] {
   const pro = byId.get("plus")
   const ultra = byId.get("pro")
 
+  // Reuse the card copy without relying on feature order. Omit unrecognized
+  // wording or markup because the same answer goes into inline JSON-LD.
+  const auto = free?.features.find((feature) => /^Auto picks [^<>]+$/.test(feature))
+  const topTier = ultra?.features.find((feature) => /^Top-tier models \([^<>]+\)$/.test(feature))
+
   const describe = (plan: PricingPlan | undefined) => {
     if (!plan) return ""
     // The trailing clause is conditional because a backend older than the
@@ -217,7 +222,9 @@ export function buildPricingFaq(plans: PricingPlan[]): PricingFaqEntry[] {
         .filter(Boolean)
         .join(". ")
         .concat(
-          ". On every plan, Free included, Auto picks the right model for each message, Claude Opus 5.5 included. Pro and Ultra add scheduled goals, browser automation, and higher image, voice and translation quotas, and Ultra adds the top-tier models Claude Fable 5.2 and GPT-6 Astra."
+          auto ? `. On every plan, Free included, ${auto}.` : ".",
+          " Pro and Ultra add scheduled goals, browser automation, and higher image, voice and translation quotas.",
+          topTier ? ` Ultra also includes ${topTier.replace(/^Top-tier/, "top-tier")}.` : ""
         ),
     },
     {
