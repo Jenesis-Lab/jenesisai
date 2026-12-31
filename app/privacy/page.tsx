@@ -71,7 +71,7 @@ export default function PrivacyPage() {
       <main className="pt-32 pb-24">
         <div className="container mx-auto px-6 max-w-3xl">
           <h1 className="text-4xl font-bold tracking-tight mb-3">Moonjaya Privacy Policy</h1>
-          <p className="text-muted-foreground text-sm mb-12">Last updated: December 4, 2026</p>
+          <p className="text-muted-foreground text-sm mb-12">Last updated: January 1, 2027</p>
 
           <div className="space-y-10 text-sm leading-relaxed text-muted-foreground [&_h2]:text-foreground [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:mb-3 [&_strong]:text-foreground">
             <section>
@@ -114,6 +114,10 @@ export default function PrivacyPage() {
                 </li>
                 <li>
                   <strong>Photos for avatars:</strong> a photo you take or choose to create a personal avatar.
+                </li>
+                <li>
+                  <strong>Create from a selfie:</strong> Your photo goes to Avaturn, a separate company that makes your
+                  avatar. Avaturn&apos;s own privacy policy applies to it.
                 </li>
                 <li>
                   <strong>Screen and device access (desktop app only):</strong> if you allow it, the desktop app can see
